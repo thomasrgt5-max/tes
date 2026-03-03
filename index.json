@@ -1,0 +1,97 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Skincare Coréenne Authentique",
+        "title": "Le secret d'une peau radieuse",
+        "description": "Des formules coréennes soigneusement sélectionnées pour révéler l'éclat naturel de votre peau. Science et nature en harmonie parfaite.",
+        "btn_primary_label": "Découvrir la collection",
+        "btn_primary_url": "/collections/all",
+        "btn_ghost_label": "Notre rituel",
+        "btn_ghost_url": "/pages/rituel",
+        "trust_rating": "4.9 ★",
+        "trust_label": "+12 000 clientes satisfaites"
+      }
+    },
+    "marquee": {
+      "type": "marquee",
+      "block_order": ["b1","b2","b3","b4","b5","b6","b7","b8"],
+      "blocks": {
+        "b1": { "type": "ingredient", "settings": { "ingredient": "Céramides" } },
+        "b2": { "type": "ingredient", "settings": { "ingredient": "Niacinamide" } },
+        "b3": { "type": "ingredient", "settings": { "ingredient": "Acide Hyaluronique" } },
+        "b4": { "type": "ingredient", "settings": { "ingredient": "Snail Mucin" } },
+        "b5": { "type": "ingredient", "settings": { "ingredient": "Ginseng Coréen" } },
+        "b6": { "type": "ingredient", "settings": { "ingredient": "Centella Asiatica" } },
+        "b7": { "type": "ingredient", "settings": { "ingredient": "SPF Invisible" } },
+        "b8": { "type": "ingredient", "settings": { "ingredient": "Retinol Doux" } }
+      }
+    },
+    "featured-products": {
+      "type": "featured-products",
+      "settings": {
+        "label": "Notre sélection",
+        "title": "Produits phares",
+        "products_count": 4,
+        "see_all_label": "Voir tout",
+        "see_all_url": "/collections/all"
+      }
+    },
+    "ritual": {
+      "type": "ritual",
+      "settings": {
+        "label": "La méthode coréenne",
+        "title": "Le rituel 10 étapes"
+      },
+      "block_order": ["s1","s2","s3","s4"],
+      "blocks": {
+        "s1": { "type": "step", "settings": { "icon": "💧", "title": "Double Nettoyage", "description": "Huile démaquillante puis nettoyant moussant pour une peau parfaitement purifiée sans jamais l'agresser." } },
+        "s2": { "type": "step", "settings": { "icon": "✨", "title": "Exfoliation Douce", "description": "Gommage doux aux acides AHA/BHA pour renouveler la peau et stimuler l'éclat naturel." } },
+        "s3": { "type": "step", "settings": { "icon": "🌿", "title": "Toner & Essence", "description": "La première couche d'hydratation qui prépare la peau à absorber tous les actifs suivants." } },
+        "s4": { "type": "step", "settings": { "icon": "🌸", "title": "Sérum & Crème SPF", "description": "Actifs concentrés ciblés, scellés sous une crème solaire pour une protection et un éclat durables." } }
+      }
+    },
+    "brand-banner": {
+      "type": "brand-banner",
+      "settings": {
+        "label": "La science derrière l'éclat",
+        "title": "Formulé en Corée, livré chez vous",
+        "description": "Chaque produit est sourcé directement auprès de laboratoires coréens certifiés, garants d'une qualité et d'une efficacité inégalées.",
+        "btn_label": "Explorer la boutique",
+        "btn_url": "/collections/all"
+      },
+      "block_order": ["st1","st2","st3"],
+      "blocks": {
+        "st1": { "type": "stat", "settings": { "value": "98%", "label": "d'ingrédients naturels" } },
+        "st2": { "type": "stat", "settings": { "value": "30J", "label": "résultats visibles" } },
+        "st3": { "type": "stat", "settings": { "value": "0", "label": "parabènes · silicones" } }
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "label": "Elles témoignent",
+        "title": "Ce qu'en disent nos clientes"
+      },
+      "block_order": ["r1","r2","r3"],
+      "blocks": {
+        "r1": { "type": "review", "settings": { "rating": 5, "text": "Ma peau n'a jamais été aussi lumineuse. Le Glass Skin Ampoule a transformé ma texture en 3 semaines.", "name": "Camille R.", "location": "Paris", "skin_type": "Peau mixte", "avatar_emoji": "👩‍🦰" } },
+        "r2": { "type": "review", "settings": { "rating": 5, "text": "Enfin des produits qui respectent ma peau sensible. La Snail Repair Crème a calmé mes rougeurs en quelques jours.", "name": "Léa M.", "location": "Lyon", "skin_type": "Peau sensible", "avatar_emoji": "👩" } },
+        "r3": { "type": "review", "settings": { "rating": 4, "text": "Le rituel coréen a changé ma relation à la skincare. Les textures sont absolument divines.", "name": "Sophie T.", "location": "Bordeaux", "skin_type": "Peau sèche", "avatar_emoji": "🧑‍🦱" } }
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "label": "La communauté SOMI",
+        "title": "Rejoignez notre univers",
+        "subtitle": "Conseils skincare, nouveautés en avant-première et offres exclusives.",
+        "placeholder": "Votre adresse e-mail",
+        "btn_label": "S'inscrire",
+        "success_message": "Merci ! Vous êtes inscrite."
+      }
+    }
+  },
+  "order": ["hero", "marquee", "featured-products", "ritual", "brand-banner", "testimonials", "newsletter"]
+}

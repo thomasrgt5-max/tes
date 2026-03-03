@@ -1,0 +1,73 @@
+<section class="ritual-section" id="rituel">
+  <div class="section-label">{{ section.settings.label }}</div>
+  <h2 class="ritual-title">{{ section.settings.title }}</h2>
+
+  <div class="ritual-steps">
+    {%- for block in section.blocks -%}
+      <div class="ritual-step" {{ block.shopify_attributes }}>
+        <div class="ritual-step__num">0{{ forloop.index }}</div>
+        <div class="ritual-step__icon">{{ block.settings.icon }}</div>
+        <h3 class="ritual-step__title">{{ block.settings.title }}</h3>
+        <p class="ritual-step__desc">{{ block.settings.description }}</p>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "🌿 Section Rituel",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Étiquette",
+      "default": "La méthode coréenne"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Le rituel 10 étapes"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Étape",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Emoji icône",
+          "default": "💧"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titre de l'étape",
+          "default": "Double Nettoyage"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Huile démaquillante puis nettoyant moussant pour une peau parfaitement purifiée."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Section Rituel",
+      "blocks": [
+        { "type": "step", "settings": { "icon": "💧", "title": "Double Nettoyage", "description": "Huile démaquillante puis nettoyant moussant pour une peau parfaitement purifiée sans jamais l'agresser." } },
+        { "type": "step", "settings": { "icon": "✨", "title": "Exfoliation Douce", "description": "Gommage doux aux acides AHA/BHA pour renouveler la peau et stimuler l'éclat naturel." } },
+        { "type": "step", "settings": { "icon": "🌿", "title": "Toner & Essence", "description": "La première couche d'hydratation qui prépare la peau à absorber tous les actifs suivants." } },
+        { "type": "step", "settings": { "icon": "🌸", "title": "Sérum & Crème SPF", "description": "Actifs concentrés ciblés, scellés sous une crème solaire pour une protection et un éclat durables." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

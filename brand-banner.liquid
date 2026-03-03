@@ -1,0 +1,105 @@
+<section class="brand-banner">
+  <div class="brand-banner__visual">
+    {%- if section.settings.banner_image != blank -%}
+      <img src="{{ section.settings.banner_image | img_url: '900x' }}"
+           alt="{{ section.settings.banner_image.alt | escape }}"
+           style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+    {%- else -%}
+      <div class="banner-deco-bottles">
+        <div class="deco-b deco-b1"></div>
+        <div class="deco-b deco-b2"></div>
+        <div class="deco-b deco-b3"></div>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="brand-banner__content">
+    <div class="section-label">{{ section.settings.label }}</div>
+    <h2>{{ section.settings.title }}</h2>
+    <p>{{ section.settings.description }}</p>
+
+    <div class="brand-stats">
+      {%- for block in section.blocks -%}
+        <div class="brand-stat" {{ block.shopify_attributes }}>
+          <strong>{{ block.settings.value }}</strong>
+          <span>{{ block.settings.label }}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <a href="{{ section.settings.btn_url }}" class="btn btn-primary">{{ section.settings.btn_label }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "📊 Bannière marque & stats",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Image de gauche (optionnel)"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Étiquette",
+      "default": "La science derrière l'éclat"
+    },
+    {
+      "type": "richtext",
+      "id": "title",
+      "label": "Titre",
+      "default": "<p>Formulé en <em>Corée</em>, livré chez vous</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Chaque produit est sourcé directement auprès de laboratoires coréens certifiés, garants d'une qualité et d'une efficacité inégalées."
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Texte du bouton",
+      "default": "Explorer la boutique"
+    },
+    {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Lien du bouton"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Statistique",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Valeur (ex: 98%)",
+          "default": "98%"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Description",
+          "default": "d'ingrédients naturels"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bannière marque & stats",
+      "blocks": [
+        { "type": "stat", "settings": { "value": "98%", "label": "d'ingrédients naturels" } },
+        { "type": "stat", "settings": { "value": "30J", "label": "résultats visibles" } },
+        { "type": "stat", "settings": { "value": "0", "label": "parabènes · silicones" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

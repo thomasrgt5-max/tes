@@ -1,0 +1,29 @@
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a href="{{ routes.root_url }}" class="site-logo">
+      SOM<span>I</span>
+    </a>
+
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links">
+        <li><a href="{{ routes.collections_url }}">Boutique</a></li>
+        <li><a href="{{ routes.collections_url }}/serums">Sérums</a></li>
+        <li><a href="{{ routes.collections_url }}/cremes">Crèmes</a></li>
+        <li><a href="{{ routes.collections_url }}/nettoyants">Nettoyants</a></li>
+        <li><a href="/pages/rituel">Le Rituel</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="nav-icon-btn" aria-label="Rechercher">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="nav-icon-btn cart-toggle" aria-label="Ouvrir le panier" id="cart-toggle">
+        Panier&nbsp;(<span id="cart-count">0</span>)
+      </button>
+      <button class="nav-hamburger" id="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

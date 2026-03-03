@@ -1,0 +1,66 @@
+<section class="newsletter-section">
+  <div class="section-label">{{ section.settings.label }}</div>
+  <h2 class="newsletter-title font-serif">{{ section.settings.title }}</h2>
+  <p class="newsletter-sub">{{ section.settings.subtitle }}</p>
+
+  {%- form 'customer', id: 'newsletter-form' -%}
+    <input type="hidden" name="contact[tags]" value="newsletter">
+    <div class="newsletter-form">
+      <input type="email" name="contact[email]"
+             placeholder="{{ section.settings.placeholder }}" required>
+      <button type="submit" class="btn btn-primary">{{ section.settings.btn_label }}</button>
+    </div>
+    {%- if form.posted_successfully? -%}
+      <p style="margin-top:18px;color:var(--bark);font-size:15px">✓ {{ section.settings.success_message }}</p>
+    {%- endif -%}
+  {%- endform -%}
+</section>
+
+{% schema %}
+{
+  "name": "📧 Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Étiquette",
+      "default": "La communauté SOMI"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Rejoignez notre univers"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Sous-titre",
+      "default": "Conseils skincare, nouveautés en avant-première et offres exclusives."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Placeholder du champ email",
+      "default": "Votre adresse e-mail"
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Texte du bouton",
+      "default": "S'inscrire"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Message de confirmation",
+      "default": "Merci ! Vous êtes inscrite."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

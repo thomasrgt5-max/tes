@@ -1,0 +1,218 @@
+{{ content_for_index }}
+<!-- Homepage sections are managed via sections/ folder and the visual editor -->
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Skincare Coréenne Authentique</div>
+    <h1 class="hero-title">Le secret<br>d'une peau <em>radieuse</em></h1>
+    <p class="hero-desc">Des formules coréennes soigneusement sélectionnées pour révéler l'éclat naturel de votre peau. Science et nature en harmonie parfaite.</p>
+    <div class="hero-ctas">
+      <a href="{{ routes.collections_url }}" class="btn btn-primary">Découvrir la collection</a>
+      <a href="/pages/rituel" class="btn-ghost">Notre rituel <span>→</span></a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-products">
+      <div class="hero-bottles-row">
+        <div class="css-bottle bottle-sm"></div>
+        <div class="css-bottle bottle-md"></div>
+        <div class="css-bottle bottle-sm2"></div>
+      </div>
+    </div>
+    <div class="hero-trust">
+      <strong>4.9 ★</strong>
+      <span>+12 000 clientes satisfaites</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-bar" aria-hidden="true">
+  <div class="marquee-track">
+    {%- assign ingredients = "Céramides,Niacinamide,Acide Hyaluronique,Snail Mucin,Ginseng Coréen,Centella Asiatica,SPF Invisible,Retinol Doux,Peptides,Bifida Ferment" | split: "," -%}
+    {%- for i in (1..2) -%}
+      {%- for ingredient in ingredients -%}
+        <span>{{ ingredient }}</span><span class="dot">●</span>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+<!-- ── FEATURED PRODUCTS ── -->
+<section class="products-section" id="produits">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Notre sélection</div>
+      <h2 class="font-serif" style="font-size:clamp(32px,3.5vw,46px);font-weight:300">Produits <em style="font-style:italic;color:var(--bark)">phares</em></h2>
+    </div>
+    <a href="{{ routes.collections_url }}" class="see-all">Voir tout</a>
+  </div>
+
+  <div class="products-grid">
+    {%- assign featured = collections['bestsellers'] | default: collections.all -%}
+    {%- for product in featured.products limit: 4 -%}
+      <div class="product-card">
+        <a href="{{ product.url }}" style="text-decoration:none;color:inherit">
+          <div class="product-card__image-wrap">
+            {%- if product.featured_image -%}
+              <img
+                src="{{ product.featured_image | img_url: '600x800', crop: 'center' }}"
+                alt="{{ product.featured_image.alt | escape }}"
+                loading="lazy" width="600" height="800">
+            {%- else -%}
+              <div class="product-placeholder">
+                <div class="ph-bottle"></div>
+              </div>
+            {%- endif -%}
+            {%- if product.tags contains 'bestseller' -%}
+              <span class="product-card__badge">Bestseller</span>
+            {%- elsif product.tags contains 'nouveau' -%}
+              <span class="product-card__badge new">Nouveau</span>
+            {%- endif -%}
+            <button class="product-card__quick-add"
+              data-product-id="{{ product.variants.first.id }}"
+              data-product-name="{{ product.title | escape }}"
+              data-product-price="{{ product.price | money }}"
+              data-product-img="{%- if product.featured_image -%}{{ product.featured_image | img_url: '200x260', crop: 'center' }}{%- endif -%}"
+              onclick="addToCart(event, this)">
+              + Ajouter au panier
+            </button>
+          </div>
+          <div class="product-card__name">{{ product.title }}</div>
+          <div class="product-card__type">{{ product.type }}</div>
+          <div class="product-card__price">
+            {{ product.price | money }}
+            {%- if product.compare_at_price > product.price -%}
+              <s>{{ product.compare_at_price | money }}</s>
+            {%- endif -%}
+          </div>
+        </a>
+      </div>
+    {%- else -%}
+      <!-- Placeholder si pas encore de produits -->
+      {%- assign placeholder_products = "Glow Essence Sérum,38,90|Snail Repair Crème,44,00|Glass Skin Ampoule,52,50|Centella Foam Cleanser,22,90" | split: "|" -%}
+      {%- for p in placeholder_products -%}
+        {%- assign parts = p | split: "," -%}
+        <div class="product-card">
+          <div class="product-card__image-wrap">
+            <div class="product-placeholder"><div class="ph-bottle"></div></div>
+            {%- if forloop.first -%}<span class="product-card__badge">Bestseller</span>{%- endif -%}
+          </div>
+          <div class="product-card__name">{{ parts[0] }}</div>
+          <div class="product-card__type">Skincare Coréenne</div>
+          <div class="product-card__price">{{ parts[1] }},{{ parts[2] }} €</div>
+        </div>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+<!-- ── RITUAL ── -->
+<section class="ritual-section" id="rituel">
+  <div class="section-label">La méthode coréenne</div>
+  <h2 class="ritual-title">Le rituel <em>10 étapes</em></h2>
+  <div class="ritual-steps">
+    <div class="ritual-step">
+      <div class="ritual-step__num">01</div>
+      <div class="ritual-step__icon">💧</div>
+      <h3 class="ritual-step__title">Double Nettoyage</h3>
+      <p class="ritual-step__desc">Huile démaquillante puis nettoyant moussant pour une peau parfaitement purifiée sans jamais l'agresser.</p>
+    </div>
+    <div class="ritual-step">
+      <div class="ritual-step__num">02</div>
+      <div class="ritual-step__icon">✨</div>
+      <h3 class="ritual-step__title">Exfoliation Douce</h3>
+      <p class="ritual-step__desc">Gommage doux aux acides AHA/BHA pour renouveler la peau et stimuler l'éclat naturel en profondeur.</p>
+    </div>
+    <div class="ritual-step">
+      <div class="ritual-step__num">03</div>
+      <div class="ritual-step__icon">🌿</div>
+      <h3 class="ritual-step__title">Toner & Essence</h3>
+      <p class="ritual-step__desc">La première couche d'hydratation qui prépare la peau à absorber tous les actifs suivants efficacement.</p>
+    </div>
+    <div class="ritual-step">
+      <div class="ritual-step__num">04</div>
+      <div class="ritual-step__icon">🌸</div>
+      <h3 class="ritual-step__title">Sérum & Crème SPF</h3>
+      <p class="ritual-step__desc">Actifs concentrés ciblés, scellés sous une crème solaire pour une protection et un éclat durables toute la journée.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── BRAND BANNER ── -->
+<section class="brand-banner">
+  <div class="brand-banner__visual">
+    <div class="banner-deco-bottles">
+      <div class="deco-b deco-b1"></div>
+      <div class="deco-b deco-b2"></div>
+      <div class="deco-b deco-b3"></div>
+    </div>
+  </div>
+  <div class="brand-banner__content">
+    <div class="section-label">La science derrière l'éclat</div>
+    <h2>Formulé en <em>Corée</em>,<br>livré chez vous</h2>
+    <p>Chaque produit {{ shop.name }} est sourcé directement auprès de laboratoires coréens certifiés, garants d'une qualité et d'une efficacité inégalées.</p>
+    <div class="brand-stats">
+      <div class="brand-stat"><strong>98%</strong><span>d'ingrédients naturels</span></div>
+      <div class="brand-stat"><strong>30J</strong><span>résultats visibles</span></div>
+      <div class="brand-stat"><strong>0</strong><span>parabènes · silicones</span></div>
+    </div>
+    <a href="{{ routes.collections_url }}" class="btn btn-primary">Explorer la boutique</a>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials-section" id="avis">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Elles témoignent</div>
+      <h2 class="font-serif" style="font-size:clamp(32px,3.5vw,46px);font-weight:300">Ce qu'en disent<br>nos <em style="font-style:italic;color:var(--bark)">clientes</em></h2>
+    </div>
+    <a href="#" class="see-all">Tous les avis</a>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">Ma peau n'a jamais été aussi lumineuse. Le Glass Skin Ampoule a transformé ma texture en 3 semaines. Je ne peux plus m'en passer.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩‍🦰</div>
+        <div><div class="author-name">Camille R.</div><div class="author-info">Paris · Peau mixte</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">Enfin des produits qui respectent ma peau sensible. La Snail Repair Crème a calmé mes rougeurs en quelques jours. Une révélation absolue.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:var(--sage)">👩</div>
+        <div><div class="author-name">Léa M.</div><div class="author-info">Lyon · Peau sensible</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★☆</div>
+      <p class="testimonial-text">Le rituel coréen a changé ma relation à la skincare. Prendre soin de soi devient un vrai moment de plaisir. Les textures sont divines.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#d5c5e8">🧑‍🦱</div>
+        <div><div class="author-name">Sophie T.</div><div class="author-info">Bordeaux · Peau sèche</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ── -->
+<section class="newsletter-section">
+  <div class="section-label">La communauté {{ shop.name }}</div>
+  <h2 class="newsletter-title font-serif">Rejoignez notre <em>univers</em></h2>
+  <p class="newsletter-sub">Conseils skincare, nouveautés en avant-première et offres exclusives.</p>
+  {%- form 'customer', id: 'newsletter-form' -%}
+    <input type="hidden" name="contact[tags]" value="newsletter">
+    <div class="newsletter-form">
+      <input type="email" name="contact[email]" placeholder="Votre adresse e-mail" required>
+      <button type="submit" class="btn btn-primary">S'inscrire</button>
+    </div>
+    {%- if form.posted_successfully? -%}
+      <p style="margin-top:16px;color:var(--bark)">✓ Merci ! Vous êtes inscrite.</p>
+    {%- endif -%}
+  {%- endform -%}
+</section>

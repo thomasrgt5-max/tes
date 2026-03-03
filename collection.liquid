@@ -1,0 +1,77 @@
+<!-- Collection Page -->
+<div class="collection-page">
+
+  <div class="collection-header">
+    <div>
+      <div class="section-label">{{ collection.title }}</div>
+      <h1 class="collection-title">
+        {%- if collection.handle == 'all' -%}
+          Toute la <em style="font-style:italic;color:var(--bark)">Collection</em>
+        {%- else -%}
+          {{ collection.title }}
+        {%- endif -%}
+      </h1>
+      {%- if collection.description != blank -%}
+        <p style="margin-top:14px;color:var(--text-light);font-size:15px;max-width:560px">{{ collection.description }}</p>
+      {%- endif -%}
+    </div>
+    <div class="collection-count">{{ collection.products_count }} produit{%- if collection.products_count > 1 -%}s{%- endif -%}</div>
+  </div>
+
+  <div class="collection-body">
+    <div class="products-grid">
+      {%- for product in collection.products -%}
+        <div class="product-card">
+          <a href="{{ product.url }}" style="text-decoration:none;color:inherit">
+            <div class="product-card__image-wrap">
+              {%- if product.featured_image -%}
+                <img
+                  src="{{ product.featured_image | img_url: '600x800', crop: 'center' }}"
+                  alt="{{ product.featured_image.alt | escape }}"
+                  loading="lazy" width="600" height="800">
+              {%- else -%}
+                <div class="product-placeholder"><div class="ph-bottle"></div></div>
+              {%- endif -%}
+              {%- if product.tags contains 'bestseller' -%}
+                <span class="product-card__badge">Bestseller</span>
+              {%- elsif product.tags contains 'nouveau' -%}
+                <span class="product-card__badge new">Nouveau</span>
+              {%- endif -%}
+              <button class="product-card__quick-add"
+                data-product-id="{{ product.variants.first.id }}"
+                data-product-name="{{ product.title | escape }}"
+                data-product-price="{{ product.price | money }}"
+                data-product-img="{%- if product.featured_image -%}{{ product.featured_image | img_url: '200x260', crop: 'center' }}{%- endif -%}"
+                onclick="addToCart(event, this)">
+                + Ajouter au panier
+              </button>
+            </div>
+            <div class="product-card__name">{{ product.title }}</div>
+            <div class="product-card__type">{{ product.type }}</div>
+            <div class="product-card__price">
+              {{ product.price | money }}
+              {%- if product.compare_at_price > product.price -%}
+                <s>{{ product.compare_at_price | money }}</s>
+              {%- endif -%}
+            </div>
+          </a>
+        </div>
+      {%- else -%}
+        <p style="grid-column:1/-1;color:var(--text-muted);text-align:center;padding:60px 0">
+          Aucun produit dans cette collection pour le moment.
+        </p>
+      {%- endfor -%}
+    </div>
+
+    {%- if paginate.pages > 1 -%}
+      <div style="display:flex;justify-content:center;gap:8px;margin-top:60px">
+        {%- if paginate.previous -%}
+          <a href="{{ paginate.previous.url }}" class="btn btn-outline">← Précédent</a>
+        {%- endif -%}
+        {%- if paginate.next -%}
+          <a href="{{ paginate.next.url }}" class="btn btn-primary">Suivant →</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>

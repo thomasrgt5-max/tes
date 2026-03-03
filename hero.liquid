@@ -1,0 +1,103 @@
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">{{ section.settings.eyebrow }}</div>
+    <h1 class="hero-title">{{ section.settings.title }}</h1>
+    <p class="hero-desc">{{ section.settings.description }}</p>
+    <div class="hero-ctas">
+      <a href="{{ section.settings.btn_primary_url }}" class="btn btn-primary">{{ section.settings.btn_primary_label }}</a>
+      <a href="{{ section.settings.btn_ghost_url }}" class="btn-ghost">{{ section.settings.btn_ghost_label }} <span>→</span></a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    {%- if section.settings.hero_image != blank -%}
+      <img src="{{ section.settings.hero_image | img_url: '900x' }}"
+           alt="{{ section.settings.hero_image.alt | escape }}"
+           style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1">
+    {%- else -%}
+      <div class="hero-products" style="z-index:2">
+        <div class="hero-bottles-row">
+          <div class="css-bottle bottle-sm"></div>
+          <div class="css-bottle bottle-md"></div>
+          <div class="css-bottle bottle-sm2"></div>
+        </div>
+      </div>
+    {%- endif -%}
+    <div class="hero-trust" style="z-index:3">
+      <strong>{{ section.settings.trust_rating }}</strong>
+      <span>{{ section.settings.trust_label }}</span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "🏠 Hero — Bannière principale",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sous-titre au-dessus du titre",
+      "default": "Skincare Coréenne Authentique"
+    },
+    {
+      "type": "richtext",
+      "id": "title",
+      "label": "Titre principal (utilisez <em> pour l'italique)",
+      "default": "<p>Le secret d'une peau <em>radieuse</em></p>"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Des formules coréennes soigneusement sélectionnées pour révéler l'éclat naturel de votre peau. Science et nature en harmonie parfaite."
+    },
+    {
+      "type": "text",
+      "id": "btn_primary_label",
+      "label": "Bouton principal — texte",
+      "default": "Découvrir la collection"
+    },
+    {
+      "type": "url",
+      "id": "btn_primary_url",
+      "label": "Bouton principal — lien"
+    },
+    {
+      "type": "text",
+      "id": "btn_ghost_label",
+      "label": "Bouton secondaire — texte",
+      "default": "Notre rituel"
+    },
+    {
+      "type": "url",
+      "id": "btn_ghost_url",
+      "label": "Bouton secondaire — lien"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Image côté droit (optionnel, remplace l'animation)"
+    },
+    {
+      "type": "text",
+      "id": "trust_rating",
+      "label": "Badge confiance — note",
+      "default": "4.9 ★"
+    },
+    {
+      "type": "text",
+      "id": "trust_label",
+      "label": "Badge confiance — texte",
+      "default": "+12 000 clientes satisfaites"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero principal"
+    }
+  ]
+}
+{% endschema %}

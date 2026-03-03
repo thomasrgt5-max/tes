@@ -1,0 +1,160 @@
+<!-- Product Page -->
+<div class="product-page">
+
+  {%- assign product = product -%}
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "description": {{ product.description | strip_html | truncatewords: 30 | json }},
+    "brand": { "@type": "Brand", "name": {{ shop.name | json }} },
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "EUR",
+      "price": "{{ product.price | money_without_currency | remove: ',' | append: '' }}",
+      "availability": "{%- if product.available -%}https://schema.org/InStock{%- else -%}https://schema.org/OutOfStock{%- endif -%}",
+      "url": "{{ shop.url }}{{ product.url }}"
+    }
+    {%- if product.images.size > 0 -%}
+    ,"image": "https:{{ product.featured_image | img_url: '800x' }}"
+    {%- endif -%}
+  }
+  </script>
+
+  <div class="product-layout">
+
+    <!-- Gallery -->
+    <div class="product-gallery">
+      <div class="product-gallery__main" id="gallery-main">
+        {%- if product.featured_image -%}
+          <img src="{{ product.featured_image | img_url: '800x1067', crop: 'center' }}"
+               alt="{{ product.featured_image.alt | escape }}"
+               id="main-img" width="800" height="1067">
+        {%- else -%}
+          <div class="product-placeholder" style="height:100%"><div class="ph-bottle"></div></div>
+        {%- endif -%}
+      </div>
+      {%- if product.images.size > 1 -%}
+        <div class="product-gallery__thumbs">
+          {%- for image in product.images limit: 4 -%}
+            <div class="gallery-thumb {% if forloop.first %}active{% endif %}"
+                 onclick="switchImage(this, '{{ image | img_url: '800x1067', crop: 'center' }}', '{{ image.alt | escape }}')">
+              <img src="{{ image | img_url: '160x200', crop: 'center' }}" alt="{{ image.alt | escape }}" loading="lazy">
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Info -->
+    <div class="product-info">
+      <div class="product-breadcrumb">
+        <a href="{{ routes.root_url }}">Accueil</a> /
+        {%- if product.collections.first -%}
+          <a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a> /
+        {%- endif -%}
+        <span>{{ product.title }}</span>
+      </div>
+
+      <h1 class="product-title">{{ product.title }}</h1>
+      {%- if product.type != blank -%}
+        <div class="product-subtitle">{{ product.type }}</div>
+      {%- endif -%}
+
+      <div class="product-rating">
+        <span class="stars">★★★★★</span>
+        <span>4.9 (124 avis)</span>
+      </div>
+
+      <div class="product-price-wrap">
+        {%- if product.compare_at_price > product.price -%}
+          <s>{{ product.compare_at_price | money }}</s>
+        {%- endif -%}
+        <span id="product-price">{{ product.price | money }}</span>
+      </div>
+
+      {%- if product.description != blank -%}
+        <div class="product-desc">{{ product.description }}</div>
+      {%- endif -%}
+
+      {%- if product.variants.size > 1 -%}
+        <div style="margin-bottom:24px">
+          <label style="font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;display:block">Variante</label>
+          <select id="variant-select" style="padding:12px 20px;border:1px solid var(--border);border-radius:40px;background:var(--cream);font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;outline:none">
+            {%- for variant in product.variants -%}
+              <option value="{{ variant.id }}" data-price="{{ variant.price | money }}">
+                {{ variant.title }} — {{ variant.price | money }}
+              </option>
+            {%- endfor -%}
+          </select>
+        </div>
+      {%- endif -%}
+
+      <div class="product-qty" style="margin-bottom:20px">
+        <button class="qty-btn" onclick="changeQty(-1)" aria-label="Réduire">−</button>
+        <input class="qty-input" type="number" value="1" min="1" max="99" id="qty" readonly>
+        <button class="qty-btn" onclick="changeQty(1)" aria-label="Augmenter">+</button>
+      </div>
+
+      {%- if product.available -%}
+        <button class="product-add-btn"
+          data-product-id="{{ product.variants.first.id }}"
+          data-product-name="{{ product.title | escape }}"
+          data-product-price="{{ product.price | money }}"
+          data-product-img="{%- if product.featured_image -%}{{ product.featured_image | img_url: '200x260', crop: 'center' }}{%- endif -%}"
+          onclick="addToCartFromPage(this)">
+          Ajouter au panier
+        </button>
+      {%- else -%}
+        <button class="product-add-btn" disabled style="opacity:0.5;cursor:not-allowed">Rupture de stock</button>
+      {%- endif -%}
+
+      <div class="product-benefits">
+        <div class="benefit-item"><span>🚚</span> Livraison gratuite dès 50€</div>
+        <div class="benefit-item"><span>↩️</span> Retours 30 jours</div>
+        <div class="benefit-item"><span>✓</span> Authentique coréen</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function switchImage(thumb, src, alt) {
+  document.querySelector('#main-img') && (document.querySelector('#main-img').src = src);
+  document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+}
+
+function changeQty(delta) {
+  const input = document.getElementById('qty');
+  const val = parseInt(input.value) + delta;
+  if (val >= 1 && val <= 99) input.value = val;
+}
+
+document.getElementById('variant-select') && document.getElementById('variant-select').addEventListener('change', function() {
+  const opt = this.options[this.selectedIndex];
+  document.getElementById('product-price').textContent = opt.dataset.price;
+  document.querySelector('.product-add-btn').dataset.productId = this.value;
+});
+
+function addToCartFromPage(btn) {
+  const qty = parseInt(document.getElementById('qty').value);
+  const variantId = document.getElementById('variant-select')
+    ? document.getElementById('variant-select').value
+    : btn.dataset.productId;
+
+  fetch('/cart/add.js', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id: variantId, quantity: qty })
+  })
+  .then(r => r.json())
+  .then(() => {
+    window.refreshCart && window.refreshCart();
+    document.getElementById('cart-drawer').classList.add('open');
+    document.getElementById('cart-overlay').classList.add('open');
+  });
+}
+</script>

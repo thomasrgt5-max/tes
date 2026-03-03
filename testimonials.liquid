@@ -1,0 +1,117 @@
+<section class="testimonials-section" id="avis">
+  <div class="section-header">
+    <div>
+      <div class="section-label">{{ section.settings.label }}</div>
+      <h2 class="font-serif" style="font-size:clamp(32px,3.5vw,46px);font-weight:300">
+        {{ section.settings.title }}
+      </h2>
+    </div>
+    {%- if section.settings.see_all_url != blank -%}
+      <a href="{{ section.settings.see_all_url }}" class="see-all">Tous les avis</a>
+    {%- endif -%}
+  </div>
+
+  <div class="testimonials-grid">
+    {%- for block in section.blocks -%}
+      <div class="testimonial-card" {{ block.shopify_attributes }}>
+        <div class="testimonial-stars">
+          {%- assign stars = block.settings.rating -%}
+          {%- for i in (1..5) -%}
+            {%- if i <= stars -%}★{%- else -%}☆{%- endif -%}
+          {%- endfor -%}
+        </div>
+        <p class="testimonial-text">{{ block.settings.text }}</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">{{ block.settings.avatar_emoji }}</div>
+          <div>
+            <div class="author-name">{{ block.settings.name }}</div>
+            <div class="author-info">{{ block.settings.location }} · {{ block.settings.skin_type }}</div>
+          </div>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "⭐ Avis clients",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Étiquette",
+      "default": "Elles témoignent"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Ce qu'en disent nos clientes"
+    },
+    {
+      "type": "url",
+      "id": "see_all_url",
+      "label": "Lien 'Tous les avis' (optionnel)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Avis",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Note",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Texte de l'avis",
+          "default": "Ma peau n'a jamais été aussi lumineuse. Je ne peux plus m'en passer !"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Prénom et initiale",
+          "default": "Camille R."
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "label": "Ville",
+          "default": "Paris"
+        },
+        {
+          "type": "text",
+          "id": "skin_type",
+          "label": "Type de peau",
+          "default": "Peau mixte"
+        },
+        {
+          "type": "text",
+          "id": "avatar_emoji",
+          "label": "Emoji avatar",
+          "default": "👩"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Avis clients",
+      "blocks": [
+        { "type": "review", "settings": { "rating": 5, "text": "Ma peau n'a jamais été aussi lumineuse. Le Glass Skin Ampoule a transformé ma texture en 3 semaines.", "name": "Camille R.", "location": "Paris", "skin_type": "Peau mixte", "avatar_emoji": "👩‍🦰" } },
+        { "type": "review", "settings": { "rating": 5, "text": "Enfin des produits qui respectent ma peau sensible. La Snail Repair Crème a calmé mes rougeurs en quelques jours.", "name": "Léa M.", "location": "Lyon", "skin_type": "Peau sensible", "avatar_emoji": "👩" } },
+        { "type": "review", "settings": { "rating": 4, "text": "Le rituel coréen a changé ma relation à la skincare. Les textures sont absolument divines.", "name": "Sophie T.", "location": "Bordeaux", "skin_type": "Peau sèche", "avatar_emoji": "🧑‍🦱" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,46 @@
+<div class="marquee-bar" aria-hidden="true">
+  <div class="marquee-track">
+    {%- for block in section.blocks -%}
+      <span>{{ block.settings.ingredient }}</span><span class="dot">●</span>
+    {%- endfor -%}
+    {%- for block in section.blocks -%}
+      <span>{{ block.settings.ingredient }}</span><span class="dot">●</span>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "✨ Bandeau défilant",
+  "max_blocks": 20,
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingrédient",
+      "settings": [
+        {
+          "type": "text",
+          "id": "ingredient",
+          "label": "Nom de l'ingrédient",
+          "default": "Niacinamide"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bandeau défilant",
+      "blocks": [
+        { "type": "ingredient", "settings": { "ingredient": "Céramides" } },
+        { "type": "ingredient", "settings": { "ingredient": "Niacinamide" } },
+        { "type": "ingredient", "settings": { "ingredient": "Acide Hyaluronique" } },
+        { "type": "ingredient", "settings": { "ingredient": "Snail Mucin" } },
+        { "type": "ingredient", "settings": { "ingredient": "Ginseng Coréen" } },
+        { "type": "ingredient", "settings": { "ingredient": "Centella Asiatica" } },
+        { "type": "ingredient", "settings": { "ingredient": "SPF Invisible" } },
+        { "type": "ingredient", "settings": { "ingredient": "Retinol Doux" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

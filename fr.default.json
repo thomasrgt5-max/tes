@@ -1,0 +1,27 @@
+{
+  "general": {
+    "password_page": {
+      "login_form_heading": "Entrer avec mot de passe",
+      "login_form_password_label": "Mot de passe",
+      "login_form_password_placeholder": "Votre mot de passe",
+      "login_form_submit": "Entrer",
+      "signup_button_text": "S'inscrire"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Votre panier",
+      "subtotal": "Sous-total",
+      "checkout": "Valider la commande",
+      "empty": "Votre panier est vide",
+      "continue_shopping": "Continuer mes achats"
+    }
+  },
+  "products": {
+    "general": {
+      "add_to_cart": "Ajouter au panier",
+      "sold_out": "Rupture de stock",
+      "unavailable": "Indisponible"
+    }
+  }
+}
